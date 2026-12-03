@@ -12,23 +12,17 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.Persistence;
-import javax.persistence.TypedQuery;
+import jakarta.persistence.*;
 
 import configuration.UtilDate;
 import domain.Seller;
 import domain.Sale;
-import exceptions.FileNotUploadedException;
-import exceptions.MustBeLaterThanTodayException;
-import exceptions.ParamNullException;
-import exceptions.SaleAlreadyExistException;
+import exceptions.*;
 
 /**
  * It implements the data access to the objectDb database
  */
-public class DataAccess  {
+public class HibernateDataAccess  {
 	private  EntityManager  db;
 	private  EntityManagerFactory emf;
     private static final int baseSize = 160;
@@ -39,7 +33,7 @@ public class DataAccess  {
 
 	//ConfigXML c=ConfigXML.getInstance();
 
-     public DataAccess()  {
+     public HibernateDataAccess()  {
 		/*if (c.isDatabaseInitialized()) {
 			String fileName=c.getDbFilename();
 
@@ -61,7 +55,7 @@ public class DataAccess  {
 
 	}
      
-    public DataAccess(EntityManager db) {
+    public HibernateDataAccess(EntityManager db) {
     	this.db=db;
     }
 

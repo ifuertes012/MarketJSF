@@ -3,7 +3,7 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
-import dataAccess.DataAccess;
+import dataAccess.HibernateDataAccess;
 import domain.Sale;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
@@ -23,14 +23,14 @@ public class BLFacadeImplementation  implements BLFacade {
 	 private static final int baseSize = 160;
 
 		private static final String basePath="src/main/resources/images/";
-	DataAccess dbManager;
+	HibernateDataAccess dbManager;
 
 	public BLFacadeImplementation()  {		
 		System.out.println("Creating BLFacadeImplementation instance");
-		dbManager=new DataAccess();		
+		dbManager=new HibernateDataAccess();		
 	}
 	
-    public BLFacadeImplementation(DataAccess da)  {
+    public BLFacadeImplementation(HibernateDataAccess da)  {
 		System.out.println("Creating BLFacadeImplementation instance with DataAccess parameter");
 		dbManager=da;		
 	}
@@ -74,7 +74,7 @@ public class BLFacadeImplementation  implements BLFacade {
 
     
 	public void close() {
-		DataAccess dB4oManager=new DataAccess();
+		HibernateDataAccess dB4oManager=new HibernateDataAccess();
 		dB4oManager.close();
 
 	}

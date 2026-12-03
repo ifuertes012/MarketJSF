@@ -9,7 +9,7 @@ public class FacadeBean {
 	private static BLFacade facadeInterface;
 	
 	private FacadeBean(){
-	try { facadeInterface=new BLFacadeImplementation(new DataAccess()); }
+	try { facadeInterface=new BLFacadeImplementation(new HibernateDataAccess()); }
 	catch (Exception e) {
 		System.out.println("FacadeBean: negozioaren logika sortzean errorea: "+e.getMessage());
 	}}
