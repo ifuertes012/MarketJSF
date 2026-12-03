@@ -29,18 +29,9 @@ public class HibernateDataAccess  {
 
 	private static final String basePath="src/main/resources/images/";
 
-
-
-	//ConfigXML c=ConfigXML.getInstance();
-
-     public HibernateDataAccess()  {
+    public HibernateDataAccess()  {
 	}
-     
-    public HibernateDataAccess(EntityManager db) {
-    	this.db=db;
-    }
 
-	
 	
 	/**
 	 * This method  initializes the database with some products and sellers.
@@ -85,6 +76,10 @@ public class HibernateDataAccess  {
 		}
 		catch (Exception e){
 			e.printStackTrace();
+		}
+		
+		if (db.getTransaction().isActive()) {
+		    db.getTransaction().rollback();
 		}
 	}
 	
@@ -207,6 +202,7 @@ public class HibernateDataAccess  {
 	
 	public void close(){
 		db.close();
+		emf.close();
 		System.out.println("DataAcess closed");
 	}
 	

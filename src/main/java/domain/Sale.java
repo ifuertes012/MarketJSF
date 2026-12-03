@@ -12,7 +12,7 @@ import jakarta.persistence.*;
 @Entity
 public class Sale implements Serializable {
 	@Id 
-	@GeneratedValue
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer saleNumber;
 	private String title;
 	private String description;
@@ -20,7 +20,8 @@ public class Sale implements Serializable {
 	private float price;
 	private Date pubDate;
 	private String fileName;
-	
+
+	@ManyToOne(fetch = FetchType.LAZY)
 	private Seller seller;  
 	
 	public Sale(){
