@@ -5,6 +5,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -50,7 +51,7 @@ public class HibernateDataAccess  {
 
 			
 			//Create products
-			Date today = UtilDate.trim(new Date());
+			Date today = trimDate(new Date());
 		
 			
 			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 10, 2,  today, null);
@@ -78,9 +79,9 @@ public class HibernateDataAccess  {
 			e.printStackTrace();
 		}
 		
-		if (db.getTransaction().isActive()) {
+		/*if (db.getTransaction().isActive()) {
 		    db.getTransaction().rollback();
-		}
+		}*/
 	}
 	
 	
@@ -204,6 +205,16 @@ public class HibernateDataAccess  {
 		db.close();
 		emf.close();
 		System.out.println("DataAcess closed");
+	}
+	
+	private Date trimDate(Date date) {
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		cal.set(Calendar.HOUR_OF_DAY, 0);
+		cal.set(Calendar.MINUTE, 0);
+		cal.set(Calendar.SECOND, 0);
+		cal.set(Calendar.MILLISECOND, 0);
+		return cal.getTime();
 	}
 	
 }
