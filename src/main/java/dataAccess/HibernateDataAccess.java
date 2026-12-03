@@ -34,25 +34,6 @@ public class HibernateDataAccess  {
 	//ConfigXML c=ConfigXML.getInstance();
 
      public HibernateDataAccess()  {
-		/*if (c.isDatabaseInitialized()) {
-			String fileName=c.getDbFilename();
-
-			File fileToDelete= new File(fileName);
-			if(fileToDelete.delete()){
-				File fileToDeleteTemp= new File(fileName+"$");
-				fileToDeleteTemp.delete();
-				System.out.println("File deleted");
-			 } else {
-				 System.out.println("Operation failed");
-				}
-		}
-		open();
-		if  (c.isDatabaseInitialized()) 
-			initializeDB();
-		System.out.println("DataAccess created => isDatabaseLocal: "+c.isDatabaseLocal()+" isDatabaseInitialized: "+c.isDatabaseInitialized());
-
-		close();*/
-
 	}
      
     public HibernateDataAccess(EntityManager db) {
@@ -194,23 +175,10 @@ public class HibernateDataAccess  {
 	 	return res;
 	}
 
-public void open(){
+	public void open(){
 		
-		/*String fileName=c.getDbFilename();
-		if (c.isDatabaseLocal()) {
-			emf = Persistence.createEntityManagerFactory("objectdb:"+fileName);
-			db = emf.createEntityManager();
-		} else {
-			Map<String, String> properties = new HashMap<String, String>();
-			  properties.put("javax.persistence.jdbc.user", c.getUser());
-			  properties.put("javax.persistence.jdbc.password", c.getPassword());
-
-			  emf = Persistence.createEntityManagerFactory("objectdb://"+c.getDatabaseNode()+":"+c.getDatabasePort()+"/"+fileName, properties);
-			  db = emf.createEntityManager();
-    	   }
-		System.out.println("DataAccess opened => isDatabaseLocal: "+c.isDatabaseLocal());*/
-
-		
+		emf = Persistence.createEntityManagerFactory("market");
+		db = emf.createEntityManager();
 	}
 
 	public BufferedImage getFile(String fileName) {
