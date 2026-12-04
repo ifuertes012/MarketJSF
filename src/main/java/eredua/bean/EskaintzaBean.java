@@ -3,6 +3,11 @@ package eredua.bean;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
@@ -17,6 +22,7 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
+import jakarta.servlet.http.Part;
 
 @Named("eskaintza")
 @RequestScoped
@@ -31,19 +37,33 @@ public class EskaintzaBean {
 	private BLFacade facadeBL;
 	private List<Sale> eskaintzak = new ArrayList();
 	private String bilatu = "";
+	private Part argazkia;
 	
 	public EskaintzaBean()
 	{
 		facadeBL = FacadeBean.getBusinessLogic();
+	}
+	
+	File argazkiaFileBihurtu() throws IOException
+	{
+		String izena = argazkia.getSubmittedFileName();
+
+		File file = File.createTempFile("upload_", "_" + izena);
+
+		try (InputStream input = argazkia.getInputStream()) {
+		    Files.copy(input, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+		}
+		return file;
 	}
 
 	public void sortuEskaintza() {
 		try {
 			SimpleDateFormat formatu = new SimpleDateFormat("yyyy-MM-dd");
 			Date date = UtilDate.trim(formatu.parse(data));
+			System.out.println(argazkia == null ? "argazki null da" : argazkia.toString());
 
 			facadeBL = FacadeBean.getBusinessLogic();
-			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa, date, email, null);
+			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa, date, email, argazkiaFileBihurtu());
 
 			if (sale != null) {
 				System.out.println("Eskaintza sortu egin da");
@@ -60,6 +80,10 @@ public class EskaintzaBean {
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Data ez da baliozkoa.", null));
 			e.printStackTrace();
 		} catch (ParamNullException | MustBeLaterThanTodayException | SaleAlreadyExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, e.getMessage(), null));
+			e.printStackTrace();
+		}catch (Exception e) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, e.getMessage(), null));
 			e.printStackTrace();
@@ -126,6 +150,13 @@ public class EskaintzaBean {
 	}
 	public void setBilatu(String b) {
 		bilatu = b;
+	}
+	
+	public Part getArgazkia() {
+		return argazkia;
+	}
+	public void setArgazkia(Part a) {
+		argazkia = a;
 	}
 
 }
