@@ -43,6 +43,12 @@ public class HibernateDataAccess  {
 		db.getTransaction().begin();
 
 		try { 
+			
+			if (db.find(Seller.class,"seller1@gmail.com") != null) 
+			{
+				db.getTransaction().commit();
+				return;
+			}
 	       
 		    //Create sellers 
 			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
@@ -51,7 +57,7 @@ public class HibernateDataAccess  {
 
 			
 			//Create products
-			Date today = trimDate(new Date());
+			Date today = UtilDate.trim(new Date());
 		
 			
 			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 10, 2,  today, null);
@@ -78,10 +84,6 @@ public class HibernateDataAccess  {
 		catch (Exception e){
 			e.printStackTrace();
 		}
-		
-		/*if (db.getTransaction().isActive()) {
-		    db.getTransaction().rollback();
-		}*/
 	}
 	
 	
@@ -207,14 +209,34 @@ public class HibernateDataAccess  {
 		System.out.println("DataAcess closed");
 	}
 	
-	private Date trimDate(Date date) {
-		Calendar cal = Calendar.getInstance();
-		cal.setTime(date);
-		cal.set(Calendar.HOUR_OF_DAY, 0);
-		cal.set(Calendar.MINUTE, 0);
-		cal.set(Calendar.SECOND, 0);
-		cal.set(Calendar.MILLISECOND, 0);
-		return cal.getTime();
+	public Seller login(String email, String pass) throws ParamNullException {
+	    if (email == null || pass == null ||
+	    	email == ""   || pass == "") {
+	        throw new ParamNullException("Email/Pasahitza hutsik daude.");
+	    }
+
+	    try 
+	    {
+	        db.getTransaction().begin();
+	        Seller seller = db.find(Seller.class, email);
+	        db.getTransaction().commit();
+	        
+	        if (seller != null && pass.equals(seller.getPasahitza())) {
+	            System.out.println("Kaixo: " + email);
+	            return seller;
+	        }
+	        
+            System.out.println("Ez da aurkitu: " + email);
+	        return null;
+	        
+	    } 
+	    catch (Exception e) {
+	        if (db.getTransaction().isActive()) {
+	            db.getTransaction().rollback();
+	        }
+	        e.printStackTrace();
+	        return null;
+	    }
 	}
 	
 }

@@ -18,6 +18,7 @@ public class Seller implements Serializable {
 	@Id 
 	private String email;
 	private String name; 
+	private String pasahitza; 
 	@OneToMany(mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
@@ -45,6 +46,14 @@ public class Seller implements Serializable {
 
 	public void setName(String name) {
 		this.name = name;
+	}
+
+	
+	public String getPasahitza() {
+		return pasahitza;
+	}
+	public void setPasahitza(String pasahitza) {
+		this.pasahitza = pasahitza;
 	}
 	
 

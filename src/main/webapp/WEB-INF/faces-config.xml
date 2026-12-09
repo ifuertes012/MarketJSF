@@ -7,19 +7,19 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
  version="3.0">
 
  <navigation-rule>
-	<display-name>Login.xhtml</display-name>
-	<from-view-id>/Login.xhtml</from-view-id>
+	<display-name>login.xhtml</display-name>
+	<from-view-id>/login.xhtml</from-view-id>
 	<navigation-case>
 		<from-outcome>ok</from-outcome>
-		<to-view-id>/Kaixo.xhtml</to-view-id>
+		<to-view-id>/index.xhtml</to-view-id>
 	</navigation-case>
 </navigation-rule>
-<navigation-rule>
-	<display-name>Login.xhtml</display-name>
-	<from-view-id>/Login.xhtml</from-view-id>
+ <navigation-rule>
+	<display-name>login.xhtml</display-name>
+	<from-view-id>/login.xhtml</from-view-id>
 	<navigation-case>
-		<from-outcome>error</from-outcome>
-		<to-view-id>/Pirata.xhtml</to-view-id>
+		<from-outcome>ok</from-outcome>
+		<to-view-id>/erregistratu.xhtml</to-view-id>
 	</navigation-case>
 </navigation-rule>
 

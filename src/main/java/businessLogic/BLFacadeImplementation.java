@@ -5,6 +5,7 @@ import java.util.List;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -98,6 +99,22 @@ public class BLFacadeImplementation  implements BLFacade {
             e.printStackTrace();
         }
         return null;
+    }
+    
+    public Seller login(String email, String pass)
+    {
+    		dbManager.open();
+    		Seller seller = null;
+    		try 
+    		{
+    			seller = dbManager.login(email, pass);
+    		} 
+    		catch (ParamNullException e) {
+    			e.printStackTrace();
+    		}
+    		
+    		dbManager.close();
+    		return seller;
     }
 
     

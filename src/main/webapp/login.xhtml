@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+	<title>Saioa hasi</title>
+</h:head>
+
+<h:body>
+	<div>
+		<h3>Saioa hasi</h3>
+
+		<h:form>
+			<h:messages />
+
+			<p>
+				<h:outputLabel for="email" value="Email" />
+				<h:inputText id="email" value="#{erabiltzailea.email}" required="true" />
+			</p>
+
+			<p>
+				<h:outputLabel for="password" value="Pasahitza" />
+				<h:inputSecret id="password" value="#{erabiltzailea.pasahitza}" required="true" />
+			</p>
+
+			<h:commandButton value="Sartu" action="#{erabiltzailea.login}" />
+			<h:commandButton value="Erregistratu" action="erregistratu" />
+		</h:form>
+	</div>
+</h:body>
+</html>

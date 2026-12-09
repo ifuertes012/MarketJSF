@@ -1,2 +1,6 @@
-/dataAccess/
+/META-INF/
+/exceptions/
 /eredua/
+/dataAccess/
+/businessLogic/
+/domain/
