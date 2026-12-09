@@ -103,19 +103,36 @@ public class BLFacadeImplementation  implements BLFacade {
     
     public Seller login(String email, String pass)
     {
-    		dbManager.open();
-    		Seller seller = null;
-    		try 
-    		{
-    			seller = dbManager.login(email, pass);
-    		} 
-    		catch (ParamNullException e) {
-    			e.printStackTrace();
-    		}
-    		
-    		dbManager.close();
-    		return seller;
+    	dbManager.open();
+    	Seller seller = null;
+    	try 
+    	{
+			seller = dbManager.login(email, pass);
+		} 
+		catch (ParamNullException e) {
+			e.printStackTrace();
+		}
+		
+		dbManager.close();
+		return seller;
     }
+    
+	public Seller register(String izena, String email, String pass) 
+	{
+	    dbManager.open();
+	    Seller seller = null;
+	    try 
+	    {
+	        seller = dbManager.register(izena, email, pass);
+	    } 
+	    catch (ParamNullException e) {
+	        e.printStackTrace();
+	    } 
+	    finally {
+	        dbManager.close();
+	    }
+	    return seller; 
+	}
 
     
 }

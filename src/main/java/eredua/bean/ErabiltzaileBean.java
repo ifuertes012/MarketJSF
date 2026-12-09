@@ -36,17 +36,15 @@ public class ErabiltzaileBean implements Serializable {
 		}
 		return null;
 	}
-	
-	public String register() {
-	    /*if (facadeBL.register(email, pass) != null) {
-	        FacesContext context = FacesContext.getCurrentInstance();
-	        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Kontua ondo sortu da, hasi saioa", null));
-	        context.getExternalContext().getFlash().setKeepMessages(true);
+	public String register() 
+	{
+	    if (facadeBL.register(izena, email, pasahitza) != null) 
+	    {
 	        return "login?faces-redirect=true";
-	    }*/
+	    }
 
 	    FacesContext.getCurrentInstance().addMessage(null,
-	            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ezin izan da kontua sortu (baliteke emaila existitzea)", null));
+	            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ezin da email hori erabili.", null));
 	    return null;
 	}
 

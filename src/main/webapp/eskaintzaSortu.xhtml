@@ -12,22 +12,22 @@
 
 	<h:form enctype="multipart/form-data">
 
-		<p class="form-group">
+		<p>
 			<h:outputLabel for="izena" value="Tituloa" />
 			<h:inputText id="izena" value="#{eskaintza.izena}" required="true" requiredMessage="Sartu izena" />
 		</p>
 
-		<p class="form-group">
+		<p>
 			<h:outputLabel for="deskribapena" value="Deskribapena" />
 			<h:inputText id="deskribapena" value="#{eskaintza.deskribapena}" required="true" requiredMessage="Sartu deskribapena"/>
 		</p>
 
-		<p class="form-group">
+		<p>
 			<h:outputLabel for="prezioa" value="Prezioa" />
 			<h:inputText id="prezioa" value="#{eskaintza.prezioa}" required="true" />
 		</p>
 
-		<p class="form-group">
+		<p>
 			<h:outputLabel for="egoera" value="Egoera" />
 			<h:selectOneMenu id="egoera" value="#{eskaintza.egoera}">
 				<f:selectItem itemValue="1" itemLabel="Berria" />
@@ -35,21 +35,19 @@
 				<f:selectItem itemValue="3" itemLabel="Oso erabilita" />
 			</h:selectOneMenu>
 		</p>
-
-		<p class="form-group">
+		
+		<!--><p>
 			<h:outputLabel for="email" value="Email" />
 			<h:inputText id="email" value="#{eskaintza.email}" required="true" requiredMessage="Sartu emaila" />
-		</p>
-
-		<p class="form-group">
+		</p></!-->
+		<p>
 			<h:outputLabel for="data" value="Data" />
 			<h:inputText id="data" value="#{eskaintza.data}" required="true" requiredMessage="Sartu data bat">
 				<f:passThroughAttribute name="type" value="date" />
 			</h:inputText>
 		</p>
-		
 
-		<p class="form-group">
+		<p>
 			<h:outputLabel for="argazkia" value="Argazkia" />
 			<h:inputFile id="argazkia" value="#{eskaintza.argazkia}" name="argazkia" accept="image/*"/>
 		</p>

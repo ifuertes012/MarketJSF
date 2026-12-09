@@ -51,9 +51,9 @@ public class HibernateDataAccess  {
 			}
 	       
 		    //Create sellers 
-			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
-			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
-			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
+			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez", "admin");
+			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga", "admin");
+			Seller seller3=new Seller("seller3@gmail.com","Test Seller", "admin");
 
 			
 			//Create products
@@ -211,7 +211,7 @@ public class HibernateDataAccess  {
 	
 	public Seller login(String email, String pass) throws ParamNullException {
 	    if (email == null || pass == null ||
-	    	email == ""   || pass == "") {
+	    	email.trim() == ""   || pass.trim() == "") {
 	        throw new ParamNullException("Email/Pasahitza hutsik daude.");
 	    }
 
@@ -232,6 +232,44 @@ public class HibernateDataAccess  {
 	    } 
 	    catch (Exception e) {
 	        if (db.getTransaction().isActive()) {
+	            db.getTransaction().rollback();
+	        }
+	        e.printStackTrace();
+	        return null;
+	    }
+	}
+	
+	
+	public Seller register(String izena, String email, String password) throws ParamNullException 
+	{
+	    if (izena == null || email == null || password == null ||
+	    	izena.trim() == ""   || email.trim() == ""   ||  password.trim() == "") 
+	    {
+	        throw new ParamNullException("Posta, izena eta pasahitza ezin dira hutsik egon.");
+	    }
+
+	    db.getTransaction().begin();
+	    try 
+	    {
+	        Seller user = db.find(Seller.class, email);
+	        if (user != null) 
+	        {
+	            db.getTransaction().commit();
+		        System.out.println("Email-a erabilita dago: " + email);
+	            return null;
+	        }
+	        
+	        Seller seller = new Seller(email, izena, password);
+	        seller.setName(izena);
+	        db.persist(seller);
+	        db.getTransaction().commit();
+	        System.out.println("Seller sortua: " + email);
+	        return seller;
+	    } 
+	    catch (Exception e) 
+	    {
+	        if (db.getTransaction().isActive()) 
+	        {
 	            db.getTransaction().rollback();
 	        }
 	        e.printStackTrace();

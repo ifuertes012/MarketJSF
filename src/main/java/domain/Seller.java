@@ -26,11 +26,11 @@ public class Seller implements Serializable {
 		super();
 	}
 
-	public Seller(String email, String name) {
+	public Seller(String email, String name, String pasahitza) {
 		this.email = email;
 		this.name = name;
+		this.pasahitza = pasahitza;
 	}
-	
 	
 	public String getEmail() {
 		return email;

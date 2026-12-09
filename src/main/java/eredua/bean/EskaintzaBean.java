@@ -21,8 +21,11 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
+import eredua.UserBean;
+import eredua.bean.*;
 
 @Named("eskaintza")
 @RequestScoped
@@ -38,6 +41,9 @@ public class EskaintzaBean {
 	private List<Sale> eskaintzak = new ArrayList();
 	private String bilatu = "";
 	private Part argazkia;
+	
+	@Inject
+	private ErabiltzaileBean erabBean;
 	
 	public EskaintzaBean()
 	{
@@ -63,7 +69,8 @@ public class EskaintzaBean {
 			System.out.println(argazkia == null ? "argazki null da" : argazkia.toString());
 
 			facadeBL = FacadeBean.getBusinessLogic();
-			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa, date, email, argazkiaFileBihurtu());
+			Sale sale = facadeBL.createSale(izena, deskribapena, egoera, prezioa,
+					date, erabBean.getEmail(), argazkiaFileBihurtu());
 
 			if (sale != null) {
 				System.out.println("Eskaintza sortu egin da");

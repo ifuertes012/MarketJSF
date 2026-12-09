@@ -15,6 +15,7 @@ import java.awt.image.BufferedImage;
 import java.awt.Image;
 
 /**
+ * 
  * Interface that specifies the business logic.
  */
 public interface BLFacade  {
@@ -63,4 +64,5 @@ public interface BLFacade  {
 	
 
 	public Seller login(String email, String pass);
+	public Seller register(String izena, String email, String pass);
 }
