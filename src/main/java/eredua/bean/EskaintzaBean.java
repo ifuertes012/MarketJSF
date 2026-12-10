@@ -24,8 +24,8 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
-import eredua.UserBean;
 import eredua.bean.*;
+
 
 @Named("eskaintza")
 @RequestScoped
@@ -63,6 +63,13 @@ public class EskaintzaBean {
 	}
 
 	public void sortuEskaintza() {
+		
+		if (prezioa <= 0)
+		{
+		    FacesContext.getCurrentInstance().addMessage(null,
+		            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Prezio positiboa izan behar da!", null));
+			return;
+		}
 		try {
 			SimpleDateFormat formatu = new SimpleDateFormat("yyyy-MM-dd");
 			Date date = UtilDate.trim(formatu.parse(data));

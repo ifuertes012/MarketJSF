@@ -10,8 +10,8 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-@SessionScoped
 @Named("erabiltzailea")
+@SessionScoped
 public class ErabiltzaileBean implements Serializable {
 	
 	private String email;
@@ -38,6 +38,13 @@ public class ErabiltzaileBean implements Serializable {
 	}
 	public String register() 
 	{
+		if (!email.endsWith("@gmail.com"))
+		{
+		    FacesContext.getCurrentInstance().addMessage(null,
+		            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Email-a @gmail.com-ez amaitu behar du.", null));
+			return null;
+		}
+		
 	    if (facadeBL.register(izena, email, pasahitza) != null) 
 	    {
 	        return "login?faces-redirect=true";
@@ -69,7 +76,12 @@ public class ErabiltzaileBean implements Serializable {
 		pasahitza = pass;
 	}
 
-	public String getIzena() {
+	public String getIzena() 
+	{
+		if (seller != null)
+		{
+			izena = seller.getName();
+		}
 		return izena;
 	}
 	public void setIzena(String izen) {

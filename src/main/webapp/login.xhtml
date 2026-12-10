@@ -14,17 +14,18 @@
 		<h3>Saioa hasi</h3>
 
 		<h:form>
-			<h:messages />
 
 			<p>
 				<h:outputLabel for="email" value="Email" />
-				<h:inputText id="email" value="#{erabiltzailea.email}" required="true" />
+				<h:inputText id="email" value="#{erabiltzailea.email}" required="true" requiredMessage="Sartu email bat" />
 			</p>
 
 			<p>
 				<h:outputLabel for="password" value="Pasahitza" />
-				<h:inputSecret id="password" value="#{erabiltzailea.pasahitza}" required="true" />
+				<h:inputSecret id="password" value="#{erabiltzailea.pasahitza}" required="true" requiredMessage="Sartu pasahitza"/>
 			</p>
+			
+			<h:messages />
 
 			<h:commandButton value="Sartu" action="#{erabiltzailea.login}" />
 		</h:form>
