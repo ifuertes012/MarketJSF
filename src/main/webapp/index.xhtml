@@ -6,12 +6,13 @@
 <f:view>
 <h:head>
 	<title> Market JSF </title>
+    <h:outputStylesheet library="css" name="style.css" />
 </h:head>
 <h:body>
 	<h:form>
 		<h3>Kaixo, #{erabiltzailea.izena}!</h3>
-		<h:commandButton value="Eskaintza sortu" action="eskaintzaSortu" />
-		<h:commandButton value="Eskaintzak kontsultatu" action="eskaintzakKontsultatu" />
+		<h:commandButton value="Eskaintza sortu" action="#{eskaintza.datuakBorratu}" />
+		<h:commandButton value="Eskaintzak kontsultatu" action="#{eskaintza.eskaintzakBilatu}" />
 		<h:messages id="mezuak" style="color:blue" />
 	</h:form>
 </h:body>

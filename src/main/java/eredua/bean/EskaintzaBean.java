@@ -60,8 +60,6 @@ public class EskaintzaBean implements Serializable {
 		egoerak.add("Berria");
 		egoerak.add("Erabilita");
 		egoerak.add("Oso erabilita");
-		
-		kontsultatuEskaintzak();
 	}
 	
 	File argazkiaFileBihurtu() throws IOException
@@ -76,6 +74,22 @@ public class EskaintzaBean implements Serializable {
 		return file;
 	}
 
+	public String datuakBorratu()
+	{
+		izena = "";
+		deskribapena = "";
+		prezioa = 0;
+		egoera = 1;
+		data = null;
+		
+		return "eskaintzaSortu?faces-redirect=true";
+	}
+	public String eskaintzakBilatu()
+	{
+		kontsultatuEskaintzak();
+		return "eskaintzakKontsultatu?faces-redirect=true";
+	}
+	
 	public void sortuEskaintza() {
 		
 		if (prezioa <= 0)
@@ -143,7 +157,6 @@ public class EskaintzaBean implements Serializable {
 		data = eskaintza.getPublicationDate().toString();
 		email = eskaintza.getSeller().getEmail();
 		fileName = eskaintza.getFile();
-		
 		return "eskaintza?faces-redirect=true";
 	}
 	

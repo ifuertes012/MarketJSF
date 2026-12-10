@@ -1,0 +1,205 @@
+/* Merkatu itxura: kolore epelak, txartel zuriak eta botoi berdeak */
+:root {
+    --berde-iluna: #245c45;
+    --berde: #3f8f68;
+    --berde-argia: #eaf4ed;
+    --krema: #f7f5ef;
+    --testua: #26352d;
+    --biguna: #718078;
+    --ertza: #dce5dd;
+    --laranja: #e7a64b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 48px 20px;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--testua);
+    background:
+        radial-gradient(circle at top left, rgba(231, 166, 75, .13), transparent 28rem),
+        linear-gradient(135deg, #f8f7f1, #edf4ee);
+}
+
+h3 {
+    max-width: 900px;
+    margin: 0 auto 24px;
+    color: var(--berde-iluna);
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+form {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: clamp(22px, 4vw, 38px);
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid rgba(220, 229, 221, .9);
+    border-radius: 20px;
+    box-shadow: 0 16px 45px rgba(37, 75, 54, .09);
+}
+
+form p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+
+label {
+    color: #40584a;
+    font-size: .94rem;
+    font-weight: 650;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    color: var(--testua);
+    background: #fbfcfa;
+    border: 1px solid var(--ertza);
+    border-radius: 10px;
+    font: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+input[type="file"] {
+    padding: 9px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background: #fff;
+    border-color: var(--berde);
+    box-shadow: 0 0 0 4px rgba(63, 143, 104, .13);
+}
+
+input[type="submit"],
+input[type="button"],
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    margin: 8px 8px 0 0;
+    padding: 10px 20px;
+    color: white;
+    background: var(--berde);
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(63, 143, 104, .16);
+    transition: transform .18s, background .18s, box-shadow .18s;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:hover {
+    background: var(--berde-iluna);
+    box-shadow: 0 7px 16px rgba(36, 92, 69, .2);
+    transform: translateY(-1px);
+}
+
+input[type="submit"]:active,
+input[type="button"]:active,
+button:active {
+    transform: translateY(0);
+}
+
+table {
+    width: 100%;
+    margin: 24px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--ertza);
+    border-radius: 13px;
+    background: #fff;
+}
+
+th {
+    padding: 14px 16px;
+    color: var(--berde-iluna);
+    background: var(--berde-argia);
+    text-align: left;
+    font-size: .9rem;
+    font-weight: 750;
+}
+
+td {
+    padding: 14px 16px;
+    border-top: 1px solid #edf1ed;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafcf9;
+}
+
+tbody tr:hover {
+    background: #f0f7f1;
+}
+
+td input[type="submit"],
+td input[type="button"] {
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 14px;
+    font-size: .88rem;
+}
+
+img {
+    display: block;
+    width: min(100%, 520px);
+    max-height: 420px;
+    margin: 22px auto;
+    object-fit: contain;
+    background: #f7f9f6;
+    border: 1px solid var(--ertza);
+    border-radius: 15px;
+    padding: 8px;
+}
+
+.messages,
+ul {
+    color: #a33d32;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 26px 12px;
+    }
+
+    form {
+        padding: 20px 16px;
+        border-radius: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    input[type="submit"],
+    input[type="button"] {
+        width: 100%;
+        margin-right: 0;
+    }
+}

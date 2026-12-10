@@ -17,6 +17,7 @@ import javax.imageio.ImageIO;
 import java.io.IOException;
 
 
+
 /**
  * It implements the business logic as a web service.
  */

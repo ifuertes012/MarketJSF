@@ -13,7 +13,6 @@ import jakarta.inject.Named;
 @Named("erabiltzailea")
 @SessionScoped
 public class ErabiltzaileBean implements Serializable {
-	
 	private String email;
 	private String pasahitza;
 	private String izena;
