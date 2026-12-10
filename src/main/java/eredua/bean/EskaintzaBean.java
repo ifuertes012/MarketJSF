@@ -6,6 +6,7 @@ import java.util.List;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.text.ParseException;
@@ -18,9 +19,10 @@ import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.*;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
@@ -28,19 +30,26 @@ import eredua.bean.*;
 
 
 @Named("eskaintza")
-@RequestScoped
-public class EskaintzaBean {
+@SessionScoped
+public class EskaintzaBean implements Serializable {
 	
 	private String izena;
 	private String deskribapena;
 	private float prezioa;
 	private int egoera;
+	private String egoeraDesk;
 	private String data;
 	private String email;
+	private Part argazkia;
+	private String fileName;
+	
+	private List<String> egoerak = new ArrayList();
+	
 	private BLFacade facadeBL;
 	private List<Sale> eskaintzak = new ArrayList();
 	private String bilatu = "";
-	private Part argazkia;
+	
+	private Sale eskaintza;
 	
 	@Inject
 	private ErabiltzaileBean erabBean;
@@ -48,6 +57,11 @@ public class EskaintzaBean {
 	public EskaintzaBean()
 	{
 		facadeBL = FacadeBean.getBusinessLogic();
+		egoerak.add("Berria");
+		egoerak.add("Erabilita");
+		egoerak.add("Oso erabilita");
+		
+		kontsultatuEskaintzak();
 	}
 	
 	File argazkiaFileBihurtu() throws IOException
@@ -104,9 +118,33 @@ public class EskaintzaBean {
 		}
 	}
 	
-	public List<Sale> kontsultatuEskaintza() {
+	public List<Sale> kontsultatuEskaintzak() {
 		//facadeBL = FacadeBean.getBusinessLogic();
-		return this.eskaintzak = facadeBL.getSales(bilatu);
+		return eskaintzak = facadeBL.getSales(bilatu);
+	}
+	
+	public String kontsultatuEskaintza(Integer saleNum)
+	{
+		System.out.println("eskaintza kontsultatu: " + saleNum);
+		
+		eskaintza = facadeBL.getSale(saleNum);
+		if (eskaintza == null)
+		{
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Ez da aurkitu eskaintza datu basean.", null));
+			return null;
+		}
+		
+		izena = eskaintza.getTitle();
+		deskribapena = eskaintza.getDescription();
+		prezioa = eskaintza.getPrice();
+		egoera = eskaintza.getStatus();
+		egoeraDesk = egoerak.get(egoera - 1);
+		data = eskaintza.getPublicationDate().toString();
+		email = eskaintza.getSeller().getEmail();
+		fileName = eskaintza.getFile();
+		
+		return "eskaintza?faces-redirect=true";
 	}
 	
 	public String getIzena() {
@@ -171,6 +209,20 @@ public class EskaintzaBean {
 	}
 	public void setArgazkia(Part a) {
 		argazkia = a;
+	}
+	
+	public String getEgoeraDesk() {
+		return egoeraDesk;
+	}
+	public void setEgoeraDesk(String egoeraD) {
+		egoeraDesk = egoeraD;
+	}
+	
+	public String getFileName() {
+		return fileName;
+	}
+	public void setFileName(String f) {
+		fileName = f;
 	}
 
 }

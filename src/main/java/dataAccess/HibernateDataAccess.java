@@ -28,7 +28,7 @@ public class HibernateDataAccess  {
 	private  EntityManagerFactory emf;
     private static final int baseSize = 160;
 
-	private static final String basePath="src/main/resources/images/";
+	private static final String basePath="src/main/webapp/resources/images/";
 
     public HibernateDataAccess()  {
 	}
@@ -60,9 +60,9 @@ public class HibernateDataAccess  {
 			Date today = UtilDate.trim(new Date());
 		
 			
-			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 10, 2,  today, null);
-			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",20,  2,  today, null);
-			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 175, 1,  today, null);
+			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 2, 10,  today, null);
+			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",2,  20,  today, null);
+			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 1, 175,  today, null);
 
 
 			seller2.addSale("imac 27", "7 urte, dena ondo dabil", 1, 200,today, null);
@@ -270,6 +270,34 @@ public class HibernateDataAccess  {
 	    {
 	        if (db.getTransaction().isActive()) 
 	        {
+	            db.getTransaction().rollback();
+	        }
+	        e.printStackTrace();
+	        return null;
+	    }
+	}
+	
+
+	public Sale getSale(Integer saleNum) 
+	{
+	    try 
+	    {
+	        db.getTransaction().begin();
+	        Sale sale = db.find(Sale.class, saleNum);
+	        db.getTransaction().commit();
+	        
+	        if (sale != null)
+	        {
+	            System.out.println("Aurkitu da eskaintza: " + sale.getTitle() + ", " + saleNum);
+	            return sale;
+	        }
+	        
+            System.out.println("Ez da aurkitu eskaintza: " + saleNum);
+	        return null;
+	        
+	    } 
+	    catch (Exception e) {
+	        if (db.getTransaction().isActive()) {
 	            db.getTransaction().rollback();
 	        }
 	        e.printStackTrace();

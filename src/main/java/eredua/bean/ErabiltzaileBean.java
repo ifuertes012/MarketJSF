@@ -34,6 +34,9 @@ public class ErabiltzaileBean implements Serializable {
 		{
 			return "index?faces-redirect=true";
 		}
+
+	    FacesContext.getCurrentInstance().addMessage(null,
+	            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Email-a edota pasahitza oker daude.", null));
 		return null;
 	}
 	public String register() 

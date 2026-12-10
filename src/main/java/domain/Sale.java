@@ -38,17 +38,18 @@ public class Sale implements Serializable {
 		this.pubDate=pubDate;
 		if (file!=null) {
 		    this.fileName=file.getName();
+		    File outputfile = null;
 			try {
 				BufferedImage img1 = ImageIO.read(file);
 
-				String path="src/main/resources/images/";
-				File outputfile = new File(path+file.getName());
+				String path="src/main/webapp/resources/images/";
+				outputfile = new File(path+file.getName());
 		    
 		    
 			   ImageIO.write(img1, "png", outputfile);  // ignore returned boolean
 
 			} catch(IOException ex) {
-				//System.out.println("Write error for " + outputfile.getPath()  ": " + ex.getMessage());
+				System.out.println("Write error for " + outputfile.getPath() + ": " + ex.getMessage());
 		}
 		}
 

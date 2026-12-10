@@ -52,12 +52,11 @@
 			<h:inputFile id="argazkia" value="#{eskaintza.argazkia}" name="argazkia" accept="image/*"/>
 		</p>
 		
-		<h:commandButton value="Sortu" action="#{eskaintza.sortuEskaintza}" />
-		
 		<h:messages />
-	</h:form>
-	<h:form>
-		<h:commandButton value="Atzera" action="index" />
+		
+		<h:commandButton value="Sortu" action="#{eskaintza.sortuEskaintza}" />
+		<h:commandButton value="Atzera" action="index" immediate="true" />
+		
 	</h:form>
 </h:body>
 </html>

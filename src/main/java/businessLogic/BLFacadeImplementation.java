@@ -135,5 +135,12 @@ public class BLFacadeImplementation  implements BLFacade {
 	}
 
     
+    public Sale getSale(Integer saleNum)
+    {
+    	dbManager.open();
+    	Sale sale = dbManager.getSale(saleNum);
+		dbManager.close();
+		return sale;
+    }
 }
 

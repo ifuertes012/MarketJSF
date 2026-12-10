@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+	<title>Eskaintza</title>
+</h:head>
+
+<h:body>
+	<h3>#{eskaintza.izena}</h3>
+
+	<h:form enctype="multipart/form-data">
+
+		<p>
+			<h:outputLabel for="saltzaile" value="Saltzaile email-a: #{eskaintza.email}" />
+		</p>
+		<p>
+			<h:outputLabel for="deskribapena" value="Deskribapena: #{eskaintza.deskribapena}" />
+		</p>
+
+		<p>
+			<h:outputLabel for="prezioa" value="Prezioa: #{eskaintza.prezioa}€" />
+		</p>
+
+		<p>
+			<h:outputLabel for="egoera" value="Egoera: #{eskaintza.egoeraDesk}" />
+		</p>
+		<p>
+			<h:outputLabel for="data" value="Argitaratze data: #{eskaintza.data}" />
+				<f:passThroughAttribute name="type" value="date" />
+		</p>
+
+		<p>
+			<h:graphicImage library="images" name="#{eskaintza.fileName}" alt="#{eskaintza.fileName}" />
+		</p>
+		
+		<h:messages />
+		
+		<h:commandButton value="Atzera" action="eskaintzakKontsultatu" immediate="true" />
+		
+	</h:form>
+</h:body>
+</html>
