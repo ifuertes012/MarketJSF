@@ -153,6 +153,20 @@ public class HibernateDataAccess  {
 	 	return res;
 	}
 	
+	public List<Sale> getSalesByPrice(float price) {
+		System.out.println(">> DataAccess: getProducts=> by price= "+price);
+
+		List<Sale> res = new ArrayList<Sale>();	
+		TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.price = ?1",Sale.class);   
+		query.setParameter(1, price);
+		
+		List<Sale> sales = query.getResultList();
+	 	 for (Sale sale:sales){
+		   res.add(sale);
+		  }
+	 	return res;
+	}
+	
 	/**
 	 * This method retrieves the products that contain a desc text in a title and the publicationDate today or before
 	 * 

@@ -67,4 +67,6 @@ public interface BLFacade  {
 	public Seller login(String email, String pass);
 	public Seller register(String izena, String email, String pass);
 	public Sale getSale(Integer saleNum);
+	
+	public List<Sale> getSalesByPrice(float price);
 }

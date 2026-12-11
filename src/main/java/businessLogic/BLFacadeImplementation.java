@@ -143,5 +143,13 @@ public class BLFacadeImplementation  implements BLFacade {
 		dbManager.close();
 		return sale;
     }
+    
+    public List<Sale> getSalesByPrice(float price)
+    {
+		dbManager.open();
+		List<Sale>  sales=dbManager.getSalesByPrice(price);
+		dbManager.close();
+		return sales;
+    }
 }
 

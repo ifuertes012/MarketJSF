@@ -89,6 +89,13 @@ public class EskaintzaBean implements Serializable {
 		kontsultatuEskaintzak();
 		return "eskaintzakKontsultatu?faces-redirect=true";
 	}
+	public String prezioakBilatu()
+	{
+		kontsultatuEskaintzak();
+		return "prezioak?faces-redirect=true";
+	}
+	
+	
 	
 	public void sortuEskaintza() {
 		
@@ -135,6 +142,32 @@ public class EskaintzaBean implements Serializable {
 	public List<Sale> kontsultatuEskaintzak() {
 		//facadeBL = FacadeBean.getBusinessLogic();
 		return eskaintzak = facadeBL.getSales(bilatu);
+	}
+	
+	public List<Sale> kontsultatuPrezioak() {
+
+		if (bilatu == "")
+		{
+			return kontsultatuEskaintzak();
+		}
+		
+		try
+		{
+			float prez = Float.parseFloat(bilatu);
+			if (prez <= 0f)
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+						"Sartutako balioa zenbaki positibo bat izan behar du!", null));
+				return kontsultatuEskaintzak();
+			}
+			return eskaintzak = facadeBL.getSalesByPrice(prez);
+		}
+		catch (NumberFormatException e)
+		{
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Sartutako balioa zenbaki bat izan behar du!", null));
+		}
+		return kontsultatuEskaintzak();
 	}
 	
 	public String kontsultatuEskaintza(Integer saleNum)

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets">
+<h:head>
+	<title>Eskaintzak Kontsultatu</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h3>Prezioak kontsultatu</h3>
+	<h:form>
+	
+		<p>
+			<h:outputLabel for="bi" value="Prezioa: " />
+			<h:inputText id="bilatu" value="#{eskaintza.bilatu}" />
+		</p>
+		<h:commandButton value="Bilatu prezioa" action="#{eskaintza.kontsultatuPrezioak}" />
+		
+		<h:dataTable id="eskaintzakTaula" value="#{eskaintza.eskaintzak}"
+			var="s" border="1" cellpadding="5" cellspacing="0">
+			<h:column>
+				<f:facet name="header">Tituloa</f:facet>
+				<h:outputText value="#{s.title}" />
+			</h:column>
+			<h:column>
+				<f:facet name="header">Prezioa</f:facet>
+				<h:outputText value="#{s.price}" />
+			</h:column>
+			<h:column>
+				<f:facet name="header">Data</f:facet>
+				<h:outputText value="#{s.publicationDate}" />
+			</h:column>
+			<h:column>
+				<h:commandButton value="Begiratu" action="#{eskaintza.kontsultatuEskaintza(s.saleNumber)}" />
+			</h:column>
+		</h:dataTable>
+		
+		
+		<h:messages />
+		
+		<h:button value="Atzera" outcome="index" />
+		
+	</h:form>
+</h:body>
+</html>
